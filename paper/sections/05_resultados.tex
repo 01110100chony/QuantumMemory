@@ -1,0 +1,91 @@
+\section{Resultados da caracterização simulada}\label{p:results}
+
+A cada protocolo atribuímos 61 tempos de espera entre 0 e $600\,\mu\mathrm{s}$,
+separados por $10\,\mu\mathrm{s}$. O passo resolve a referência Ramsey de
+$10\,\mathrm{kHz}$ com dez pontos por período. Usamos $T_1=200\,\mu\mathrm{s}$,
+$T_2=150\,\mu\mathrm{s}$, $\Delta=0$ e dispersão
+$\sigma_\Delta=2\pi\,(2\,\mathrm{kHz})$. Os tempos positivos satisfazem
+$T_2\leq 2T_1$. Estes valores definem um cenário didático com relaxação
+visível na janela e dispersão de fase suficiente para distinguir os protocolos.
+
+\paragraph{Comparação entre previsões.}
+A simulação da Seção~\ref{p:method} produziu 1.024 medições por ponto
+(semente 20261129), num total de 187.392 medições. Para conferir o eco
+independentemente do circuito, o integrador testou o membro do conjunto
+com desvio $\Delta+\sigma_\Delta$. Para Ramsey, integrou todos os 48 membros
+da quadratura. Na malha completa, o maior
+erro absoluto de probabilidade em relação à solução analítica foi
+$1{,}48\times 10^{-12}$ na integração e $1{,}47\times 10^{-13}$ no Aer antes
+da amostragem. Essas diferenças numéricas são muito menores que a flutuação
+das frequências observadas em 1.024 medições.
+
+\paragraph{Inferência a partir das contagens.}
+Se $k_i$ dos $n_i$ resultados satisfazem o observável no tempo $t_i$,
+a frequência é $k_i/n_i$. Ajustamos os parâmetros por máxima verossimilhança
+binomial, somando $k_i\log p_i+(n_i-k_i)\log(1-p_i)$ nos tempos.
+As barras da Figura~\ref{fig:qmb-curves} usam o intervalo pontual de Wilson a 95\%, que
+também tem largura positiva quando $k_i=0$ ou $k_i=n_i$. Como as operações
+de preparo e leitura foram especificadas como ideais nesta simulação, o nível
+de base, a amplitude e a fase inicial têm valores conhecidos. Ajustamos uma
+exponencial para $T_1$ e para o contraste do eco. Para Ramsey, escrevemos a
+envoltória como
+\[
+ L_R(t)=\exp\!\left[-w\,t/T_*-(1-w)(t/T_*)^2\right],\qquad 0\leq w\leq1 .
+\]
+Assim $L_R(T_*)=1/e$ para qualquer $w$, e os termos linear e quadrático
+podem ser estimados conjuntamente. No modelo gerador,
+$w=T_*/T_2$ e $1-w=\sigma_\Delta^2T_*^2/2$. A forma da curva é identificada
+com menos precisão que seu tempo característico. O ajuste deu $w=0{,}40$,
+com intervalo aproximado de $0{,}23$ a $0{,}57$.
+
+\begin{table}[htbp]\centering\small
+\caption{Tempos de decaimento da simulação. Intervalos pontuais de Wald a 95\%
+pela informação de Fisher binomial. O erro quadrático médio em raiz (RMS)
+é calculado sobre frequência menos probabilidade ajustada.}\label{tab:qubit-fit}
+\begin{tabular}{lrrrr}
+\toprule
+Protocolo e parâmetro & Previsto ($\mu$s) & Ajustado ($\mu$s) &
+IC 95\% ($\mu$s) & RMS \\
+\midrule
+Relaxação $T_1$     & 200,00 & 200,73 & [198,53; 202,94] & 0,0115\\
+Ramsey $T_2^*=T_*$  & 77,98  & 76,93  & [73,27; 80,59] & 0,0149\\
+Echo $T_{2,\mathrm{eco}}$ & 150,00 & 150,01 & [145,66; 154,36] & 0,0149\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.93\linewidth]{figures/qubit_curves.pdf}
+\caption{População excitada e probabilidades de retorno ao fundamental.
+Os pontos são frequências do Aer. As curvas contínuas são os ajustes,
+e as tracejadas unem os valores analíticos nos tempos da coleta.
+As pontilhadas delimitam as franjas de Ramsey para o modelo ajustado.}
+\label{fig:qmb-curves}
+\end{figure}
+
+Em $100\,\mu\mathrm{s}$ a fase de referência completa uma volta. O modelo
+prevê $P_1=0{,}607$ em relaxação, $P_0=0{,}617$ em Ramsey e
+$P_0=0{,}757$ no eco. As frequências correspondentes foram
+$643/1024$, $630/1024$ e $776/1024$. A diferença entre os dois últimos
+protocolos vem da supressão da dispersão quase estática pelo pulso central.
+Em ambos, o contraste ainda decai devido à perda homogênea.
+Os três tempos previstos pelo modelo caem nos respectivos intervalos
+da Tabela~\ref{tab:qubit-fit}. As incertezas da tabela descrevem
+somente a amostragem sob o modelo especificado.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\linewidth]{figures/qubit_residuals.pdf}
+\caption{Resíduos das frequências em unidades de probabilidade.
+Na cauda da relaxação a variância diminui com $p(1-p)/n$.
+Ramsey e eco convergem para probabilidades próximas de $1/2$,
+onde a flutuação binomial é maior.}\label{fig:qmb-res}
+\end{figure}
+
+Para os resíduos da Figura~\ref{fig:qmb-res}, as razões entre a desviância binomial e os graus de liberdade foram
+$55{,}5/59$ (relaxação), $56{,}2/58$ (Ramsey) e $60{,}8/59$ (eco).
+O ponto determinístico em $t=0$ foi excluído dos graus de liberdade.
+Os três valores ficaram próximos de 1 na precisão desta campanha.
+O circuito e a solução analítica representam as mesmas hipóteses físicas,
+portanto sua concordância verifica a implementação. Sem contagens de um
+processador físico, a influência de deriva, imperfeições dos pulsos e erros
+de leitura sobre os tempos permanece em aberto.

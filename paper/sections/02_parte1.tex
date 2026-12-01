@@ -1,0 +1,59 @@
+\clearpage
+\section{Parte 1. Como escolher um método de resolução}\label{p:part1}
+\subsection{Árvore de decisão}
+A ordem é a maior ordem de derivação presente. Para reconhecer a linearidade, verifique se cada incógnita e suas derivadas entram na primeira potência, com coeficientes que dependem somente da variável independente. Nas regiões em que o coeficiente da derivada de maior ordem é diferente de zero, pode-se dividir por ele para obter a forma normal.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fluxograma_edo.pdf}
+\caption{Da estrutura da EDO à técnica de resolução. A coluna central representa $y''+P(x)y'+Q(x)y=g(x)$ após normalização. Na última coluna, sistemas de ordens superiores são escritos em primeira ordem pela introdução das derivadas como novas incógnitas. Elaboração para os casos do enunciado, p.~3.}
+\label{fig:arvore}
+\end{figure}
+
+\textbf{Escolha do caminho.} Uma EDO pode admitir mais de um método. Ao separar variáveis ou dividir por $y^n$ em Bernoulli, convém testar à parte as soluções constantes que a divisão poderia eliminar. No teste de exatidão, $M_y=N_x$ garante um potencial em um domínio simplesmente conexo com derivadas contínuas. A solução implícita é $F(x,y)=C$.
+
+\textbf{Escolha do ponto.} Em um ponto singular da forma homogênea, o teste da Figura~\ref{fig:arvore} distingue o caso regular, para o qual se procura $(x-x_0)^r\sum a_n(x-x_0)^n$ e se obtém a equação indicial. Se o teste falhar, a singularidade é irregular e essa forma de série requer outra análise. Para coeficientes constantes com fonte não nula, coeficientes a determinar são convenientes para combinações de polinômios, exponenciais e senos ou cossenos. Variação de parâmetros usa duas soluções homogêneas independentes.
+
+\clearpage
+\subsection{Sete exemplos de Engenharia Química}\label{p:examples}
+Em cada linha, as condições físicas sugerem o método. Na logística, por exemplo, a substituição de Bernoulli transforma o modelo de crescimento em uma EDO linear, embora também seja possível separar as variáveis.
+\begin{table}[htbp]
+\centering\small
+\caption{Equações e informações obtidas em sete modelos didáticos. Cada linha usa seus próprios parâmetros.}\label{tab:quimica}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.345\linewidth}@{}}
+\toprule
+Processo & Equação e grandezas & Método e resultado \\
+\midrule
+Reator em batelada, volume fixo &
+$C'=-k_2 C^2$. $C$ é a concentração e $k_2$ é a constante cinética de segunda ordem. &
+Separação em $dC/C^2=-k_2\,dt$. A reta $1/C=1/C_0+k_2t$ dá o tempo para atingir uma conversão. \\
+\midrule
+Tanque contínuo perfeitamente agitado &
+$C'+(q/V+k)C=q C_e(t)/V$. $q$ é a vazão, $V$ o volume, $C_e$ a alimentação e $k$ a taxa de reação. &
+Fator integrante $e^{(q/V+k)t}$. Calcula-se a concentração de saída para uma alimentação variável. \\
+\midrule
+Crescimento de biomassa em cultivo fechado &
+$X'-rX=-(r/K)X^2$. $X$ é a biomassa por volume, $r$ a taxa de crescimento e $K$ a capacidade do meio. &
+Bernoulli com $v=1/X$ para $X>0$. De $v'+rv=r/K$ segue a aproximação de $X$ a $K$. \\
+\midrule
+Compressão adiabática reversível de gás ideal &
+$d s=c_v\,dT/T+R_g\,dv/v=0$. $s$ é a entropia molar, $v$ o volume molar, $T$ a temperatura e $c_v$ é constante. &
+Diferencial exata em $(T,v)$. O potencial fornece $c_v\ln(T/T_0)+R_g\ln(v/v_0)=0$, que relaciona os estados. \\
+\midrule
+Dois tanques agitados em série &
+$C_1'=a_1(C_e-C_1)-k C_1$, $C_2'=a_2(C_1-C_2)-k C_2$, com $a_i=q/V_i$ e $C_e$ constante. &
+Após subtrair o equilíbrio, autovalores $-(a_i+k)$ e autovetores dão os dois modos, para $V_1\ne V_2$. \\
+\midrule
+Aleta de resfriamento com ponta isolada &
+$\theta''-m^2\theta=0$, $\theta=T-T_\infty$, $m^2=hP/(k_t A)$. $P$ é o perímetro, $A$ a seção. &
+Equação característica $r^2=m^2$. Duas condições, temperatura de base e gradiente nulo na ponta, fixam o perfil. \\
+\midrule
+Difusão e reação em suporte poroso &
+$(1+\alpha\xi)u''+\alpha u'-\phi^2u=0$. $u=C/C_s$ e $\xi=x/L$; $\alpha$ mede a variação de difusividade e $\phi$ a competição reação--difusão. &
+Série de potências em $\xi=0$. Simetria e concentração superficial fixam o perfil interno (Parte~3). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small Nas linhas temporais, $t$ está em s, $C$ em mol\,m$^{-3}$, $q$ em m$^3$\,s$^{-1}$, $V$ em m$^3$, $k_2$ em m$^3$\,mol$^{-1}$\,s$^{-1}$ e $k,r,a_i$ em s$^{-1}$. $X,K$ estão em kg\,m$^{-3}$; $c_v,R_g$ em J\,mol$^{-1}$\,K$^{-1}$, $v$ em m$^3$\,mol$^{-1}$ e $T$ em K. Na aleta, a derivada é espacial, $x$ em m, $h$ em W\,m$^{-2}$\,K$^{-1}$ e $k_t$ em W\,m$^{-1}$\,K$^{-1}$; portanto $m$ tem unidade m$^{-1}$. Na última linha, todas as grandezas da EDO são adimensionais.}

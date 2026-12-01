@@ -1,0 +1,70 @@
+{
+  "t1": {
+    "status": "ok",
+    "reason": "ok",
+    "model": "exponential",
+    "calibrated_readout": true,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 61,
+    "parameters": {
+      "decay_time_s": {
+        "value": 0.00020073474496140568,
+        "lo95": 0.0001985292484000747,
+        "hi95": 0.00020294024152273666
+      }
+    },
+    "dof": 59,
+    "deviance": 55.52889778611428,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.011495210646838346
+  },
+  "ramsey": {
+    "status": "ok",
+    "reason": "ok",
+    "model": "mixed exponential-Gaussian",
+    "calibrated_readout": true,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 61,
+    "parameters": {
+      "decay_time_s": {
+        "value": 7.693181608117873e-05,
+        "lo95": 7.327135606013695e-05,
+        "hi95": 8.059227610222053e-05
+      },
+      "linear_fraction": {
+        "value": 0.39901914583872883,
+        "lo95": 0.22520556327686847,
+        "hi95": 0.5728327284005892
+      }
+    },
+    "dof": 58,
+    "deviance": 56.19699641920265,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.014938740948937467
+  },
+  "echo": {
+    "status": "ok",
+    "reason": "ok",
+    "model": "exponential",
+    "calibrated_readout": true,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 61,
+    "parameters": {
+      "decay_time_s": {
+        "value": 0.00015000777726132075,
+        "lo95": 0.0001456553727455781,
+        "hi95": 0.00015436018177706338
+      }
+    },
+    "dof": 59,
+    "deviance": 60.81959095304574,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.01492642105441223
+  }
+}

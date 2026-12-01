@@ -1,0 +1,16 @@
+\section{Reprodução dos cálculos}\label{p:reproduce}
+Descompacte o repositório, abra um terminal em sua raiz e instale o projeto em um ambiente Python. A configuração de referência, as contagens originais, as previsões e as figuras já estão incluídas. Para recriar os dados em diretórios novos, use a sequência abaixo. Os comandos são independentes de uma conta na IBM.
+\begin{verbatim}
+python -m pip install -e .
+python -m qmb doctor --offline
+python -m pytest -q
+python -m qmb simulate --config configs/simulation.json --out runs/local
+python -m qmb analyze --input runs/local --out results/local
+python -m qmb part3 --alpha 0.5 --phi 1 --degree 4 --out results/layer
+\end{verbatim}
+
+\textbf{Leitura dos artefatos.} \path{data/synthetic/reference/counts.json} preserva a contagem de zeros e uns. \path{observations.csv}, na mesma pasta, associa cada linha ao protocolo e ao tempo de evolução. \path{results/qubit/} contém as estimativas, os intervalos e os resíduos. Para a camada porosa, \path{results/part3/profile.csv} confronta o polinômio com a integração numérica, e \path{summary.json} registra os coeficientes.
+
+\textbf{Experimento físico.} O roteiro \path{docs/IBM_RUNBOOK.md} descreve como selecionar uma instância gratuita, escolher o mesmo qubit, executar um piloto, guardar os identificadores e recuperar uma coleta. A análise experimental deve usar as contagens retornadas e os tempos efetivos das esperas após a transpilação.
+
+\textbf{Fontes e compilação.} O diretório \path{paper/} contém este texto, a bibliografia e as figuras vetoriais. O projeto separado para Overleaf usa \path{main.tex} na raiz e pdfLaTeX. Para compilar localmente, execute \texttt{latexmk -pdf main.tex} no diretório \path{paper/}.

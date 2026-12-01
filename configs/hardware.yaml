@@ -1,0 +1,13 @@
+# Applied to the calibration for the selected physical qubit at planning time.
+order_seed: 2701
+transpiler_seed: 307
+max_execution_time_s: 120
+ramsey_cycles: 3
+pilot:
+  points: {t1: 2, ramsey: 2, echo: 2}
+  max_calibration_multiples: {t1: 1.0, ramsey: 0.4, echo: 1.0}
+  shots: 256
+main:
+  points: {t1: 12, ramsey: 24, echo: 12}
+  max_calibration_multiples: {t1: 3.0, ramsey: 2.0, echo: 2.0}
+  shots: 1024

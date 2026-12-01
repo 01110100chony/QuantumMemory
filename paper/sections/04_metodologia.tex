@@ -1,0 +1,18 @@
+\section{Metodologia computacional e protocolo de coleta}
+\label{p:method}
+
+\subsection{Três caminhos para a mesma probabilidade}
+Em cada tempo de espera calculou-se a probabilidade por três caminhos. O primeiro avalia a solução fechada. O segundo integra as três componentes de Bloch com o método adaptativo DOP853 de \texttt{solve\_ivp}, tolerâncias relativa $10^{-12}$ e absoluta $10^{-14}$ \cite{scipy}. No eco, a integração para em $t/2$, aplica a transformação de estado pelo pulso $X$ e recomeça. O terceiro propaga a matriz densidade em circuitos de um qubit com Qiskit Aer. Em cada espera de duração $s$, o circuito aplica a rotação $R_z(\delta s)$ e um canal de relaxação térmica construído com $T_1,T_2,s$ e população térmica excitada nula \cite{aer}. As portas de controle e a leitura são ideais nessa simulação.
+
+A média sobre os desvios quase estáticos usa 48 nós de Gauss--Hermite. Se $x_i,w_i$ são os nós e pesos para o peso $e^{-x^2}$, usam-se desvios $\delta_i=\Delta+\sqrt{2}\,\sigma_\Delta x_i$ e pesos $w_i/\sqrt{\pi}$. Cada trajetória de eco mantém o mesmo $\delta_i$ nas duas esperas. A leitura amostra a matriz densidade média, o que equivale a sortear o desvio antes de cada repetição. A probabilidade anterior à amostragem permite medir o erro dos métodos separadamente da flutuação de contagem.
+
+As sequências de controle e os eventos contados seguem a Subseção~\ref{q:problema} e os protocolos de caracterização descritos no material IBM Quantum Learning \cite{ibm_nmr}.
+
+\subsection{Coleta física preparada para o IBM Quantum}
+O código prepara um piloto de seis circuitos, dois tempos por protocolo e 256 repetições por circuito. O lote principal prevê 12 tempos de relaxação, 24 de Ramsey e 12 de eco, cada um com 1.024 repetições. O piloto verifica preparo, dimensionamento das esperas e recuperação dos registros. Duas observações por protocolo são insuficientes para estimar simultaneamente tempo, contraste e nível de fundo.
+
+A seleção considera processadores operacionais disponíveis na instância gratuita e fixa um único qubit físico. Entre qubits com calibração e portas adequadas, o critério automático é o menor erro de leitura, com desempate pelo maior $\min(T_1,T_2)$ publicado. Para a coleta principal, o programa pode reutilizar o qubit do piloto. As janelas principais cobrem $3T_1$ para relaxação e $2T_2$ para Ramsey e eco, tomando os valores publicados do processador como escalas para planejar a malha. A fase virtual $\varphi=2\pi f_{\rm ref}\, t_{\rm efetivo}$ programa três franjas de referência na janela Ramsey. A ordem dos circuitos é embaralhada com semente registrada para reduzir a associação entre intervalo de espera e deriva temporal.
+
+Na transpilação, o programa fixa o qubit físico e inspeciona as operações da representação nativa, com nível de otimização zero. Cada espera é alinhada à base de tempo $dt$ e às restrições do processador. O eco usa duas metades com o mesmo número de amostras. O eixo temporal corresponde à soma das esperas programadas. A duração do pulso $X$ e a estimativa de duração total do circuito são registradas separadamente. O modo individual de execução usa o Sampler do lado cliente do IBM Quantum Runtime, com desacoplamento dinâmico e aleatorização de portas e medidas desativados \cite{runtime,runtime_sampler}.
+
+O piloto de interface foi executado localmente sobre o dispositivo simulado \texttt{FakeManilaV2}. Ele verificou a compilação e a leitura de seis resultados de 256 repetições. Esta execução não utilizou conta IBM nem produziu medições de um processador físico. A Seção~\ref{p:results} apresenta os resultados da simulação de memória.

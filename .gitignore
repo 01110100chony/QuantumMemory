@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+credentials/
+private/
+qiskit-ibm.json
+qiskit-ibm-runtime.json
+*.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+# Dados científicos e PDF final não são ignorados globalmente.
+# Revise notebook outputs e evidence/ antes de publicar.
+
+runs/
+paper/main.pdf
+*.nav
+*.snm

@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-30",
+  "git_commit": null,
+  "tests_passed": 34,
+  "subtests_passed": 5,
+  "pdf": {
+    "file": "QMB_Relatorio_Anthony_2703530.pdf",
+    "pages": 16,
+    "sha256": "0cd5d383ecfc3dbb18ae11b72420b29568311e01a24c1383762ac36e4bf2be90"
+  },
+  "simulation": {
+    "source": "aer",
+    "protocols": 3,
+    "settings": 183,
+    "shots_per_point": 1024,
+    "total_shots": 187392
+  },
+  "ibm": {
+    "physical_qpu_submitted": false,
+    "job_ids": [],
+    "offline_interface_test": "FakeManilaV2: 6 x 256"
+  },
+  "file_sha256": {
+    "configs/simulation.json": "764b584d56044b2ea5768678412b15475842728e5d5e8d73ca4a1869c40e9fc8",
+    "data/synthetic/reference/counts.json": "a97f9d7aeb1421391b75dbb10727341a7402f604a0bb20abcff1c8bc712a0251",
+    "data/synthetic/reference/observations.csv": "7458984ea4b5b5e63bd7af5120fc78443be7fb95ba66fdc7a56e8332dd9e5b05",
+    "data/synthetic/reference/predictions.csv": "621c194c0bd66175a4a7212f0b4a7575b659e8e40d6a216fdb3179cd61556a14",
+    "results/qubit/fits.json": "84c26dd9ccb62391a0a9b5063d9ae41119c89acd51465049e4d24ab76e8b075d",
+    "results/qubit/solver_comparison.csv": "053da5f9451b8b10f4827bfd43eb847e20faf985710d62eae4d0ff7b4b77825d",
+    "results/part3/profile.csv": "0bb21a1ba4984daf5f187f27bcacd41aad4e042ed4a1e180b3b32173018bc491",
+    "results/part3/summary.json": "2cdfce3ce350228ae13978e92283d90072a8a5b61822a7806226143d73647245",
+    "paper/main.tex": "3b6afc8fe261bc1981727e5edb989d7d491f381fdfd96a611e36b1f6cc4bc805",
+    "docs/RUBRIC_AUDIT.md": "979fb475639ca2232642410b448abd61ec42229fe9dc6a6901d90e73c715ce66"
+  }
+}

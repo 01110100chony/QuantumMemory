@@ -1,0 +1,19 @@
+{
+  "alpha": 0.5,
+  "phi": 1.0,
+  "degree": 4,
+  "center_polynomial": 0.6956521739130435,
+  "center_reference": 0.7122819463496639,
+  "relative_center_difference": 0.023347176664866298,
+  "max_abs_difference_on_201_points": 0.01759889950203375,
+  "ivp_method": "DOP853 flux formulation, shooting by linear normalization",
+  "ivp_rtol": 1e-11,
+  "ivp_atol": 1e-13,
+  "normalized_coefficients": [
+    0.6956521739130435,
+    0.0,
+    0.34782608695652173,
+    -0.11594202898550723,
+    0.07246376811594203
+  ]
+}

@@ -1,0 +1,198 @@
+\section{Parte 2. Relaxação e coerência de um qubit}\label{p:part2}
+
+\textbf{Anthony Cristian Bandeira da Silva, RA 2703530, Engenharia de Computação.}
+Tema próprio aprovado conforme informado pelo estudante, ao amparo da previsão para outros
+cursos da Seção 3 do enunciado. A modalidade de tema próprio dispensa o sorteio por módulo 8.
+
+\subsection{O que se conserva durante uma espera?}\label{q:problema}
+Um qubit supercondutor pode armazenar uma excitação, uma fase relativa, ou ambas.
+Considere dois estados preparados repetidamente, $\lvert1\rangle$ e
+$\lvert+\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt{2}$.
+No primeiro caso, uma medida de energia revela se a excitação sobreviveu à espera.
+No segundo, a mesma medida dá inicialmente metade dos resultados em cada nível.
+Para detectar a fase relativa, o circuito tem de recombinar as amplitudes antes de medir.
+Investigamos quanto tempo a população e o contraste de fase persistem e qual parte da
+perda de contraste uma inversão de spin pode refocalizar \cite{bloch,hahn,krantz}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Protocolo & Operações sobre $\lvert0\rangle$, em ordem temporal & Evento contado\\
+\midrule
+Relaxação & $X\ \to\ W(t)\ \to\ M_Z$ & $1$\\
+Ramsey & $H\ \to\ W(t)\ \to\ R_z(\varphi)\ \to\ H\ \to\ M_Z$ & $0$\\
+Hahn & $H\ \to\ W(t/2)\ \to\ X\ \to\ W(t/2)\ \to\ H\ \to\ M_Z$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$W$ representa espera livre, $M_Z$ mede a população e $H$ é a porta Hadamard.
+$X$ troca os níveis e $R_z(\varphi)$ define a fase do analisador.
+Em todos os protocolos, $t$ é a soma das durações das esperas.
+
+\textbf{Hipóteses.} (i) O controle utiliza os dois primeiros níveis do circuito e supõe fuga
+desprezível para níveis superiores. (ii) O banho é frio em relação à energia de transição;
+desprezamos excitações térmicas ascendentes. (iii) Em cada espera o controle está desligado
+e as taxas são constantes, hipótese de ruído homogêneo sem memória na escala estudada.
+Para estudar dispersão lenta, admitiremos também uma frequência constante em cada repetição,
+variável entre repetições. (iv) Pulsos e leitura são ideais no modelo de evolução.
+A aproximação de pulso instantâneo representa um controle curto frente às esperas e tempos
+de relaxação. Erros de leitura, frequência instável durante a espera ou pulsos longos podem
+produzir desvios dessas previsões em um dispositivo.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.53\linewidth}l@{}}
+\toprule
+Símbolos & Significado & Unidade\\
+\midrule
+$t,T_1,T_2,T_\phi,T_2^*$ & Espera e tempos de relaxação, coerência homogênea, perda pura de fase e coerência Ramsey efetiva & s\\
+$\gamma_1,\gamma_2,\gamma_\phi$ & Taxas inversas de $T_1,T_2,T_\phi$ & s$^{-1}$\\
+$\omega_{01},\Delta,\sigma_\Delta$ & Frequência angular da transição, desvio angular no referencial girante e desvio padrão angular entre repetições & rad/s\\
+$f_{\rm ref},\varphi$ & Frequência de análise e fase programada $\varphi=2\pi f_{\rm ref}t$ & Hz, rad\\
+$\epsilon,\bar E,\hbar$ & Energia de transição, energia média e constante de Planck reduzida & J, J, J\,s\\
+$\rho,P_1,x,y,z$ & Matriz densidade, população excitada e componentes de Bloch & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Do balanço de energia à população excitada}\label{q:energia}
+Fixe a energia do estado fundamental em zero. Cada transição descendente transfere
+$\epsilon=\hbar\omega_{01}$ ao ambiente. Se a probabilidade condicional de transição
+em $dt$ é $\gamma_1dt+o(dt)$, a fração de preparações que perde uma excitação é
+$P_1(t)\gamma_1dt+o(dt)$. A energia média armazenada é $\bar E(t)=\epsilon P_1(t)$.
+Sem trabalho externo durante a espera, o balanço médio dá
+\[
+ \bar E(t+dt)-\bar E(t)=-\epsilon\gamma_1P_1(t)\,dt+o(dt),\qquad
+ \frac{d\bar E}{dt}=-\epsilon\gamma_1P_1=-\gamma_1\bar E .
+\]
+O sinal expressa saída de energia, e $\epsilon\gamma_1P_1$ tem unidade J/s.
+Dividindo por $\epsilon$, obtém-se $P_1'=-\gamma_1P_1$. A equação é linear homogênea
+de primeira ordem, autônoma e separável. Para $P_1(0)=p_{10}>0$,
+\[
+ \int_{p_{10}}^{P_1(t)}\frac{dp}{p}=-\gamma_1\!\int_0^t ds,\qquad
+ P_1(t)=p_{10}e^{-t/T_1},\qquad T_1=\gamma_1^{-1}.
+\]
+Se $p_{10}=0$, a solução é identicamente nula. No protocolo de relaxação, $X$ prepara
+$p_{10}=1$. Em $t=T_1$ resta a fração $e^{-1}$ da energia inicial; a meia-vida é
+$T_1\ln 2$. Um banho com excitação térmica apreciável exigiria acrescentar um termo
+de entrada proporcional a $1-P_1$ e mudaria a população final.
+
+\subsection{Da perda de amplitude à dinâmica transversal}\label{q:coerencia}
+Na base $\{\lvert0\rangle,\lvert1\rangle\}$, adotamos a representação
+\[
+ \rho=\tfrac12\begin{pmatrix}1+z&x-iy\\x+iy&1-z\end{pmatrix},\qquad
+ P_1=\tfrac{1-z}{2},\qquad c=\rho_{01}=\tfrac{x-iy}{2}.
+\]
+Os estados físicos têm $x^2+y^2+z^2\leq1$. Os estados $\lvert+\rangle$ e
+$\lvert-\rangle=(\lvert0\rangle-\lvert1\rangle)/\sqrt2$ têm a mesma energia média, mas
+coerências opostas. Logo, a equação da energia, por si só, deixa $c(t)$ indeterminada.
+
+No referencial girante, fixamos a convenção $H_{\rm rot}=\hbar\Delta Z/2$,
+com $Z=\operatorname{diag}(1,-1)$. A evolução unitária multiplica $c$ por
+$e^{-i\Delta dt}$. Para obter o efeito da dissipação, represente a sobrevivência e a
+perda da excitação durante $dt$ pelos operadores
+\[
+ K_0=\begin{pmatrix}1&0\\0&\sqrt{1-q}\end{pmatrix},\qquad
+ K_1=\sqrt q\,\lvert0\rangle\langle1\rvert,\qquad q=\gamma_1 dt .
+\]
+A soma $K_0\rho K_0^\dagger+K_1\rho K_1^\dagger$ preserva o traço, pois
+$\sum_j K_j^\dagger K_j=I$. O segundo termo só repovoa o nível fundamental.
+O elemento $01$ do primeiro termo vale $c\sqrt{1-q}$, o que explica o fator $1/2$
+na taxa de perda de coerência por relaxação. Acrescentamos uma hipótese independente
+para flutuações de fase rápidas. Elas multiplicam $c$ por $1-\gamma_\phi dt+o(dt)$
+durante $dt$, preservando as populações. Assim,
+\[
+ \begin{aligned}
+ c(t+dt)&=c(t)(1-i\Delta dt)
+    (1-\gamma_1dt/2)(1-\gamma_\phi dt)+o(dt),\\
+ c'&=-(\gamma_2+i\Delta)c,\qquad
+ \gamma_2=\gamma_1/2+\gamma_\phi .
+ \end{aligned}
+\]
+Dessa hipótese homogênea resulta
+$1/T_2=1/(2T_1)+1/T_\phi$, com $T_2\leq2T_1$ porque $\gamma_\phi\geq0$.
+No limite de perda pura de fase nula, $T_\phi\to\infty$ e $T_2=2T_1$.
+Essa relação é uma restrição do canal homogêneo e pressupõe taxas constantes.
+
+\subsection{Classificação e solução do sistema completo}\label{q:solucao}
+Igualando partes real e imaginária de $2c'=x'-iy'$ e usando $z=1-2P_1$,
+segue o sistema de Bloch nos intervalos livres,
+\begin{equation}
+ \frac{d}{dt}\begin{pmatrix}x\\y\\z\end{pmatrix}
+ =\begin{pmatrix}-\gamma_2&-\Delta&0\\
+                  \Delta&-\gamma_2&0\\
+                  0&0&-\gamma_1\end{pmatrix}
+   \begin{pmatrix}x\\y\\z\end{pmatrix}
+  +\begin{pmatrix}0\\0\\\gamma_1\end{pmatrix}.
+ \label{eq:qbloch}
+\end{equation}
+Trata-se de um sistema linear não homogêneo, de primeira ordem e coeficientes
+constantes. Para taxas positivas, o equilíbrio é $(0,0,1)$. O deslocamento
+$q_z=z-1$ torna a terceira equação homogênea. O bloco transversal tem autovalores
+$-\gamma_2\pm i\Delta$, que preveem rotação amortecida; o longitudinal tem autovalor
+$-\gamma_1$. Para resolver as componentes, forme $w=x+iy$. O sistema se reduz a
+$w'=(-\gamma_2+i\Delta)w$ e $q_z'=-\gamma_1q_z$.
+Os fatores integrantes $e^{(\gamma_2-i\Delta)t}$ e $e^{\gamma_1t}$ tornam
+constantes os respectivos produtos com $w$ e $q_z$. Com
+$(x,y,z)(0)=(x_0,y_0,z_0)$,
+\begin{equation}
+ \begin{aligned}
+ x(t)&=e^{-\gamma_2t}[x_0\cos(\Delta t)-y_0\sin(\Delta t)],\\
+ y(t)&=e^{-\gamma_2t}[x_0\sin(\Delta t)+y_0\cos(\Delta t)],\\
+ z(t)&=1+(z_0-1)e^{-\gamma_1t}.
+ \end{aligned}\label{eq:qsol}
+\end{equation}
+Em $t=0$ recuperam-se as três condições iniciais. Ao derivar a primeira linha, o
+termo proveniente do seno e do cosseno é $-\Delta y(t)$; o da exponencial é
+$-\gamma_2x(t)$. Na segunda linha esses termos são $\Delta x(t)$ e $-\gamma_2y(t)$.
+Na terceira linha a derivada é $-\gamma_1(z-1)$. Essas substituições anulam os três
+resíduos de \eqref{eq:qbloch}. A relaxação parte de $(0,0,-1)$, e Ramsey e Hahn
+partem de $(1,0,0)$ após o primeiro $H$.
+
+\subsection{O que os circuitos leem}\label{q:protocolos}
+\textbf{Ramsey.} Após a espera, a rotação $R_z(\varphi)$ multiplica $w$ por
+$e^{i\varphi}$. Como $HZH=X$, o $H$ final converte a componente $x$ em população
+medida. Para uma dessintonia fixa, a equação~\eqref{eq:qsol} dá
+\[
+ P_{0,R}(t)=\frac{1+e^{-t/T_2}\cos(\Delta t+\varphi)}{2}.
+\]
+$T_2$ controla a perda de contraste, enquanto $\Delta$ altera a fase e a frequência
+das franjas. A frequência de referência programada permite observar franjas mesmo
+quando a dessintonia física média é nula.
+
+\textbf{Hahn Echo.} Escreva $\tau=t/2$, $a=e^{-\gamma_1\tau}$ e
+$m=e^{(-\gamma_2+i\Delta)\tau}$. A primeira espera produz $(w^-,z^-)=(m,1-a)$.
+A porta $X$ leva $(x,y,z)$ a $(x,-y,-z)$ e, portanto,
+$(w^+,z^+)=(\overline m,-(1-a))$. A segunda espera aplica a mesma solução com essas
+novas condições iniciais. Imediatamente antes do último $H$,
+\[
+ w_E=m\overline m=e^{-t/T_2},\qquad
+ z_E=1+(z^+-1)a=(1-a)^2,\qquad
+ P_{0,E}(t)=\frac{1+e^{-t/T_2}}2 .
+\]
+Os desvios angulares constantes nas duas metades se cancelam, enquanto o amortecimento
+homogêneo se acumula por todo o tempo $t$. A troca de níveis pelo pulso realiza trabalho
+$\bar E^+-\bar E^-=\epsilon z^-$. Por isso o balanço diferencial de espera vale
+\emph{entre} os pulsos; o salto é uma condição interna do problema.
+
+\textbf{Dispersão entre repetições.} Para distinguir as duas perdas de contraste,
+admita $\Delta=\Delta_0+\delta$, com $\delta$ gaussiano de média zero e desvio padrão
+$\sigma_\Delta$, sorteado uma vez por repetição. Sua função característica vale
+$\langle e^{i\delta t}\rangle=e^{-\sigma_\Delta^2t^2/2}$. Fazendo a média sobre as
+repetições, o cosseno em Ramsey adquire argumento $\Delta_0t+\varphi$ e seu envelope
+$C_R$ difere do envelope do eco $C_E$:
+\[
+ C_R(t)=e^{-t/T_2-\sigma_\Delta^2t^2/2},\qquad C_E(t)=e^{-t/T_2}.
+\]
+Definimos $T_2^*$ por $C_R(T_2^*)=e^{-1}$. A raiz positiva de
+$\gamma_2t+\sigma_\Delta^2t^2/2=1$ é
+\[
+ T_2^*=\frac{2}{\gamma_2+\sqrt{\gamma_2^2+2\sigma_\Delta^2}} .
+\]
+Em $\sigma_\Delta=0$, $T_2^*=T_2$ e ambos os envelopes coincidem. Aumentar a dispersão
+reduz $T_2^*$, sem alterar a energia média de cada repetição. Um eco em um dispositivo
+real sofre com desvios que mudam entre as metades e com erros do pulso central.
+Qualquer comparação de tempos medidos exige declarar o envelope e sua incerteza.
+A probabilidade de retorno mede a preparação escolhida; caracterizar fidelidade de
+memória para estados arbitrários exigiria outras preparações e observáveis.

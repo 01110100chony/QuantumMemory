@@ -1,0 +1,105 @@
+{
+  "t1": {
+    "status": "ok",
+    "reason": "ok",
+    "model": "exponential",
+    "calibrated_readout": false,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 12,
+    "parameters": {
+      "decay_time_s": {
+        "value": 0.00014744995548684054,
+        "lo95": 0.00013841107713421925,
+        "hi95": 0.00015648883383946182
+      },
+      "floor_probability": {
+        "value": 0.043616070466011,
+        "lo95": 0.026843243073702772,
+        "hi95": 0.06038889785831923
+      },
+      "contrast_fraction": {
+        "value": 0.9933882476627248,
+        "lo95": 0.9883433878890496,
+        "hi95": 0.9984331074364
+      }
+    },
+    "dof": 9,
+    "deviance": 8.778274581178687,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.011725768504714906
+  },
+  "ramsey": {
+    "status": "ok",
+    "reason": "ok",
+    "model": "exponential",
+    "calibrated_readout": false,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 24,
+    "parameters": {
+      "decay_time_s": {
+        "value": 0.00010275740875824274,
+        "lo95": 9.640274706342776e-05,
+        "hi95": 0.00010911207045305772
+      },
+      "floor_probability": {
+        "value": 0.022217995614465316,
+        "lo95": 0.008088318503889889,
+        "hi95": 0.03634767272504075
+      },
+      "contrast_fraction": {
+        "value": 0.9977960602178376,
+        "lo95": 0.9859121904646596,
+        "hi95": 1.0096799299710155
+      },
+      "residual_frequency_hz": {
+        "value": -8253.961867683893,
+        "lo95": -8443.466560006915,
+        "hi95": -8064.45717536087
+      },
+      "phase0_rad": {
+        "value": 0.20266310650597924,
+        "lo95": 0.12011977519965494,
+        "hi95": 0.28520643781230354
+      }
+    },
+    "dof": 19,
+    "deviance": 50.9864353538229,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.018829609924325745
+  },
+  "echo": {
+    "status": "inconclusive",
+    "reason": "dispersão residual excessiva para o modelo binomial",
+    "model": "exponential",
+    "calibrated_readout": false,
+    "known_detuning_rad_s": 0.0,
+    "n_points": 12,
+    "parameters": {
+      "decay_time_s": {
+        "value": 6.677777235547713e-05,
+        "lo95": 5.6893531504488166e-05,
+        "hi95": 7.666201320646609e-05
+      },
+      "floor_probability": {
+        "value": 0.1797777195248339,
+        "lo95": 0.13675640726039162,
+        "hi95": 0.22279903178927618
+      },
+      "contrast_fraction": {
+        "value": 0.9903297048367927,
+        "lo95": 0.9837187196748136,
+        "hi95": 0.9969406899987718
+      }
+    },
+    "dof": 9,
+    "deviance": 41.772184346975465,
+    "optimizer_success": true,
+    "optimizer_message": "`ftol` termination condition is satisfied.",
+    "ci": "approximate pointwise 95% Wald, binomial Fisher information",
+    "residual_rms": 0.024311534005358716
+  }
+}

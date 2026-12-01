@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "seed": 20261129,
+  "model": {
+    "t1_s": 0.0002,
+    "t2_homogeneous_s": 0.00015,
+    "delta_rad_per_s": 0.0,
+    "sigma_delta_rad_per_s": 12566.370614359172,
+    "reference_hz": 10000.0
+  },
+  "sampling": {
+    "shots_per_point": 1024,
+    "duration_max_s": 0.0006,
+    "points": 61,
+    "gauss_hermite_nodes": 48
+  }
+}
